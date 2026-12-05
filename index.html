@@ -412,3 +412,59 @@ footer .fine{font-size:12.5px;color:#b39a78;max-width:640px}
     <h2>Everything here lives on your device.</h2>
     <p style="margin-top:8px;max-width:640px">No account, no uploads, no tracking. Your calendar, ideas, series and analytics are saved in this browser only — copy a summary to take them with you.</p>
     <div class="footBtns">
+      <button class="btn bronze" id="copyBtn" type="button">Copy my creator summary</button>
+      <button class="btn ghost" id="removeSamples" type="button">Remove sample content</button>
+      <button class="btn ghost" id="eraseAll" type="button">Erase everything</button>
+    </div>
+    <p class="fine">CreatorKit is a planning tool. View and subscriber numbers here are the ones you type in — they are not fetched from YouTube. Sample content is marked and can be removed in one tap. Posting times and hook examples are general guidance, not a guarantee of reach.</p>
+  </div>
+</footer>
+
+<!-- day sheet -->
+<div id="daySheet" class="sheet hidden" role="dialog" aria-label="Plan a video for this day">
+  <div class="sheetCard">
+    <span class="eyebrow">Plan a video</span>
+    <h2 id="sheetDate" style="font-size:24px;margin-top:4px">Saturday, 5 December 2026</h2>
+    <label for="sheetTitle">Video title</label>
+    <input id="sheetTitle" type="text" placeholder="e.g. Ep 13 — The Child's Warning continues" maxlength="90">
+    <label for="sheetFormat">Format</label>
+    <select id="sheetFormat"><option value="Short">Short (under 60 seconds)</option><option value="Long">Long video</option></select>
+    <label for="sheetNote">Hook or note (optional)</label>
+    <textarea id="sheetNote" placeholder="The first line you will say…"></textarea>
+    <div class="coachBtns" style="margin-top:18px">
+      <button class="btn bronze" id="sheetSave" type="button" style="flex:1">Save to this day</button>
+      <button class="btn ghost" id="sheetClear" type="button">Clear day</button>
+      <button class="btn ghost" id="sheetClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= data ================= */
+var KEY='creatorkit_v1';
+var STAGES=['Idea','Scripted','Shot','Edited','Posted'];
+var CHECKS=[
+  {t:'Thumbnail made',d:'One clear face, three words at most.'},
+  {t:'Title under 60 characters',d:'Short titles do not get cut off on phones.'},
+  {t:'Hook in the first 3 seconds',d:'Say the most interesting thing first.'},
+  {t:'Description + links written',d:'What the video is, and where to go next.'},
+  {t:'Captions / subtitles checked',d:'Many people watch with the sound off.'},
+  {t:'End screen + cards added',d:'Point the viewer to the next video.'},
+  {t:'Pinned comment ready',d:'A question gets replies; replies get reach.'},
+  {t:'Posted at the right time',d:'Mornings around 9 AM work well for Shorts in India.'}
+];
+var HOOKS=[
+  {h:'Stop doing this…',e:'"Stop scrolling — this one mistake is killing your reach."'},
+  {h:'Nobody tells you this about…',e:'"Nobody tells you this about filming on a phone."'},
+  {h:'I tried X for 30 days',e:'"I posted one Short every day for 30 days — here is what happened."'},
+  {h:'3 things I wish I knew before…',e:'"3 things I wish I knew before starting YouTube."'},
+  {h:'POV: …',e:'"POV: you are the last person left in the forest."'},
+  {h:'The truth about…',e:'"The truth about why your Shorts stop at 200 views."'},
+  {h:'Watch till the end',e:'"Watch till the end — the last one surprised even me."'},
+  {h:'If you only have 60 seconds',e:'"If you only have 60 seconds, watch this before you upload."'},
+  {h:"Don't buy X until you see this",e:'"Do not buy a ring light until you see this."'},
+  {h:'How I went from X to Y',e:'"How I went from 0 to my first 1,000 subscribers."'},
