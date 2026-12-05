@@ -798,3 +798,74 @@ function buildSummary(){
   lines.push('My CreatorKit summary — '+todayStr());
   lines.push('');
   lines.push('Next video: '+(np?np.item.title+' ('+np.item.format+', '+fmtDateLong(np.date)+')':'nothing scheduled yet'));
+  lines.push('Upload checklist: '+state.checks.filter(Boolean).length+' of '+CHECKS.length+' done');
+  lines.push('Ideas: '+state.ideas.length+' total ('+counts.map(function(c,i){return STAGES[i]+' '+c}).join(', ')+')');
+  lines.push('Series: '+state.series.map(function(s){return s.name.split(' \u2014 ')[0]+' — next Ep '+s.nextEp+' ('+s.status+')'}).join('; '));
+  lines.push('Logged videos: '+tot.count+' — '+fmtNum(tot.views)+' views, +'+fmtNum(tot.subs)+' subscribers');
+  var best=bestVideo(state.analytics);
+  if(best)lines.push('Best video: '+best.title+' ('+fmtNum(best.views)+' views)');
+  lines.push('');
+  lines.push('Planned this month:');
+  Object.keys(state.schedule).sort().forEach(function(k){
+    if(k.slice(0,7)===todayStr().slice(0,7))lines.push('  '+k+' — '+state.schedule[k].title+' ('+state.schedule[k].format+')');
+  });
+  return lines.join('\n');
+}
+
+/* ================= coach ================= */
+var COACH=[
+  {t:'Plan the month first',x:'Tap any day on the December calendar to schedule a video. Days with a plan get a gold dot — so you can see a thin week coming before it happens.'},
+  {t:'Feed the idea bank',x:'Drop every video idea in the bank, then move it along: Idea, Scripted, Shot, Edited, Posted. An idea only counts once it is posted.'},
+  {t:'Steal a hook, check the list',x:'The hook deck gives you the first three seconds. The upload checklist catches the boring bits — thumbnail, title, captions — before you publish.'}
+];
+var coachStep=0;
+function showCoach(step){
+  coachStep=step;
+  $('#coachTitle').textContent=COACH[step].t;
+  $('#coachText').textContent=COACH[step].x;
+  $('#coachNext').textContent=step===COACH.length-1?'Start creating':'Next';
+  $$('#coachDots i').forEach(function(d,i){d.classList.toggle('on',i<=step)});
+  $('#coach').classList.remove('hidden');
+}
+function hideCoach(){$('#coach').classList.add('hidden');try{localStorage.setItem('creatorkit_coach','done');}catch(e){}}
+
+/* ================= intro ================= */
+function runIntro(){
+  var seen=false;
+  try{seen=!!localStorage.getItem('creatorkit_seen');}catch(e){}
+  var dur=seen?1200:4000;
+  var bar=$('#introBar');
+  var start=null;
+  function tick(ts){
+    if(start===null)start=ts;
+    var p=Math.min(1,(ts-start)/dur);
+    if(bar)bar.style.width=(p*100)+'%';
+    if(p<1){requestAnimationFrame(tick);}
+    else finishIntro();
+  }
+  function finishIntro(){
+    var intro=$('#intro');
+    if(!intro||intro.classList.contains('gone'))return;
+    intro.classList.add('gone');
+    try{localStorage.setItem('creatorkit_seen','1');}catch(e){}
+    setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},700);
+    var coached=false;
+    try{coached=!!localStorage.getItem('creatorkit_coach');}catch(e){}
+    if(!coached)setTimeout(function(){showCoach(0);},350);
+  }
+  $('#introSkip').addEventListener('click',finishIntro);
+  $('#intro').addEventListener('click',function(e){if(e.target.id==='intro')finishIntro();});
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishIntro();return;}
+  requestAnimationFrame(tick);
+}
+
+/* ================= events ================= */
+function bindEvents(){
+  $('#calPrev').addEventListener('click',function(){
+    calMonth--;if(calMonth<0){calMonth=11;calYear--;}
+    renderCalendar();renderStats();
+  });
+  $('#calNext').addEventListener('click',function(){
+    calMonth++;if(calMonth>11){calMonth=0;calYear++;}
+    renderCalendar();renderStats();
+  });
