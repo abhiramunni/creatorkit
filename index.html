@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorKit — Plan Your Next Video Like a Pro</title>
+<meta name="description" content="CreatorKit: a calm studio wall for YouTube creators — content calendar, idea bank, series tracker, hook deck, upload checklist and a simple analytics log. Everything saved on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#fff8ec; --ink:#2a1a0e; --ink2:#5d4630; --muted:#8a715a;
+  --bronze:#b07a2a; --amber:#d99a2b; --terra:#c05b2e; --gold:#e8b64c;
+  --line:#e8dcc8; --line2:#d9c9a8; --card:#fffdf7; --good:#4a7a3f; --bad:#b3382e;
+  --shadow:0 10px 30px rgba(42,26,14,.10); --shadow2:0 18px 50px rgba(42,26,14,.16);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+a{color:var(--bronze)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hidden{display:none!important}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#1d1208;color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease,visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .mark{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#d99a2b,#c05b2e);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(232,182,76,.5),0 20px 60px rgba(0,0,0,.5);animation:markIn .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes markIn{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+#intro h1{font-size:clamp(44px,9vw,76px);font-weight:900;letter-spacing:-.02em;margin:22px 0 6px;animation:rise .8s .25s both}
+#intro p{font-size:17px;color:#e8d9bd;max-width:420px;animation:rise .8s .45s both}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+#introBarWrap{width:min(280px,70vw);height:4px;background:rgba(250,243,231,.22);border-radius:99px;margin-top:34px;overflow:hidden;animation:rise .8s .6s both}
+#introBar{height:100%;width:0%;background:linear-gradient(90deg,#e8b64c,#c05b2e);border-radius:99px}
+#introSkip{margin-top:26px;background:none;border:1px solid rgba(250,243,231,.4);color:#faf3e7;border-radius:99px;padding:9px 20px;font-size:14px;font-weight:600;animation:rise .8s .7s both}
+#introSkip:hover{background:rgba(250,243,231,.12)}
+
+/* ---------- coach ---------- */
+#coach{position:fixed;inset:0;z-index:190;background:rgba(29,18,8,.72);display:flex;align-items:flex-end;justify-content:center;padding:18px}
