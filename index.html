@@ -514,3 +514,72 @@ function load(){
   return seed();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var state=load();
+
+/* ================= pure helpers (QA-tested) ================= */
+function pad(n){return (n<10?'0':'')+n}
+function dateStr(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+function todayStr(){var t=new Date();return dateStr(t.getFullYear(),t.getMonth(),t.getDate())}
+function pct(done,total){if(!total)return 0;return Math.round(done/total*100)}
+function checkPct(checks){var d=0;for(var i=0;i<checks.length;i++)if(checks[i])d++;return pct(d,checks.length)}
+function anTotals(list){var v=0,s=0;for(var i=0;i<list.length;i++){v+=+list[i].views||0;s+=+list[i].subs||0}return {views:v,subs:s,count:list.length}}
+function bestVideo(list){if(!list.length)return null;var b=list[0];for(var i=1;i<list.length;i++)if(list[i].views>b.views)b=list[i];return b}
+function nextPost(schedule,today){
+  var keys=Object.keys(schedule).sort();
+  for(var i=0;i<keys.length;i++){if(keys[i]>=today)return {date:keys[i],item:schedule[keys[i]],days:dayDiff(today,keys[i])}}
+  return null;
+}
+function dayDiff(a,b){
+  var pa=a.split('-'),pb=b.split('-');
+  var da=Date.UTC(+pa[0],+pa[1]-1,+pa[2]),db=Date.UTC(+pb[0],+pb[1]-1,+pb[2]);
+  return Math.round((db-da)/86400000);
+}
+function calCells(year,month){
+  var first=new Date(year,month,1).getDay();
+  var days=new Date(year,month+1,0).getDate();
+  var cells=[];
+  for(var i=0;i<first;i++)cells.push(null);
+  for(var d=1;d<=days;d++)cells.push(d);
+  return cells;
+}
+function ideasByStatus(ideas){
+  var c=[0,0,0,0,0];
+  for(var i=0;i<ideas.length;i++)c[ideas[i].status]++;
+  return c;
+}
+function advanceStatus(s){return Math.min(4,s+1)}
+function monthName(m){return ['January','February','March','April','May','June','July','August','September','October','November','December'][m]}
+function fmtDateLong(ds){
+  var p=ds.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]+', '+d.getDate()+' '+monthName(d.getMonth())+' '+d.getFullYear();
+}
+function fmtNum(n){return n.toLocaleString('en-IN')}
+
+/* ================= dom helpers ================= */
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var toastTimer=null;
+function toast(msg){
+  var t=$('#toast');if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600);
+}
+function copyText(txt,msg){
+  function done(){toast(msg||'Copied')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()});}
+  else fallback();
+  function fallback(){
+    try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+    catch(e){toast('Copy did not work — select the text manually')}
+  }
+}
+function safeScroll(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
+
+/* ================= render ================= */
+var calYear,calMonth,ideaFilter='all',sheetDateStr=null;
+(function initCal(){var t=new Date();calYear=t.getFullYear();calMonth=t.getMonth();})();
+
+function renderToday(){
+  var t=todayStr();
+  var np=nextPost(state.schedule,t);
