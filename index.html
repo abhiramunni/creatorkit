@@ -45,7 +45,6 @@ a{color:var(--bronze)}
 
 /* ---------- coach ---------- */
 #coach{position:fixed;inset:0;z-index:190;background:rgba(29,18,8,.72);display:flex;align-items:flex-end;justify-content:center;padding:18px}
-
 #coachCard{background:var(--paper2);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:26px 26px 22px;box-shadow:var(--shadow2);animation:sheetUp .45s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes sheetUp{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
 #coachDots{display:flex;gap:6px;margin:14px 0 18px}
@@ -89,3 +88,51 @@ a{color:var(--bronze)}
 .ringTxt span{display:block;font-size:12px;color:var(--muted);font-weight:600}
 .ring{transform:rotate(-90deg)}
 .ring .bg{stroke:#efe3cb}
+
+.ring .fg{stroke:var(--bronze);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+
+/* ---------- stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 15px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:30px;line-height:1.05}
+.stat span{font-size:13px;color:var(--muted);font-weight:600}
+.stat i{display:block;font-style:normal;font-size:12px;color:var(--bronze);font-weight:700;margin-top:5px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:34px 0 8px}
+.secHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.secHead h2{font-size:29px;font-weight:900;letter-spacing:-.01em}
+.secHead p{color:var(--muted);font-size:14px}
+.helper{font-size:14px;color:var(--ink2);background:#f6ecd4;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0 18px}
+.helper b{color:var(--ink)}
+
+/* ---------- studio wall split ---------- */
+.wall{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:900px){.wall{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.panel h3{font-size:20px}
+.calNav{display:flex;align-items:center;gap:8px;margin-left:auto}
+.calNav button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;font-size:17px;font-weight:700;color:var(--ink)}
+.calNav button:hover{border-color:var(--bronze);color:var(--bronze)}
+.calGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.calDow{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:4px 0}
+.calDay{aspect-ratio:1;border-radius:11px;border:1.5px solid transparent;background:#f8efdb;font-weight:700;font-size:15px;position:relative;display:flex;align-items:center;justify-content:center;transition:transform .15s,border-color .15s}
+.calDay:hover{transform:scale(1.06);border-color:var(--bronze)}
+.calDay.blank{background:transparent}
+.calDay.today{background:var(--ink);color:#faf3e7}
+.calDay.has{border-color:var(--amber);background:#fdf3d7}
+.calDay.has::after{content:"";position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.calDay.past{opacity:.45}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+/* ---------- idea bank ---------- */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 6px}
+.chip{border:1.5px solid var(--line2);background:#fff;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#faf3e7;border-color:var(--ink)}
+.ideaRow{display:flex;gap:12px;align-items:flex-start;padding:13px 4px;border-bottom:1px solid var(--line)}
+.ideaRow:last-child{border-bottom:none}
+.ideaMain{flex:1;min-width:0}
+.ideaMain b{font-size:15.5px;line-height:1.3;display:block}
+.ideaMeta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
