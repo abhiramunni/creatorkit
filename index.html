@@ -583,3 +583,74 @@ var calYear,calMonth,ideaFilter='all',sheetDateStr=null;
 function renderToday(){
   var t=todayStr();
   var np=nextPost(state.schedule,t);
+  var titleEl=$('#todayTitle'),metaEl=$('#todayMeta'),pillEl=$('#todayPill');
+  if(np&&np.date===t){
+    pillEl.textContent='Today\u2019s shoot';
+    titleEl.textContent=np.item.title;
+    metaEl.textContent=np.item.format+' \u00B7 scheduled for today'+(np.item.note?' \u2014 '+np.item.note:'');
+  }else if(np){
+    pillEl.textContent='Next shoot \u00B7 in '+np.days+(np.days===1?' day':' days');
+    titleEl.textContent=np.item.title;
+    metaEl.textContent=np.item.format+' \u00B7 '+fmtDateLong(np.date)+(np.item.note?' \u2014 '+np.item.note:'');
+  }else{
+    pillEl.textContent='Nothing scheduled';
+    titleEl.textContent='Nothing scheduled yet';
+    metaEl.textContent='Tap the calendar below to plan your next video.';
+  }
+  var p=checkPct(state.checks);
+  $('#todayPct').textContent=p+'%';
+  var fg=$('#todayRingFg');
+  if(fg){fg.style.strokeDashoffset=String(226.2*(1-p/100));}
+}
+
+function renderStats(){
+  var tot=anTotals(state.analytics);
+  $('#statViews').textContent=fmtNum(tot.views);
+  $('#statSubs').textContent='+'+fmtNum(tot.subs);
+  var counts=ideasByStatus(state.ideas);
+  $('#statIdeas').textContent=state.ideas.length;
+  $('#statIdeasSub').textContent=counts[0]+' waiting to be scripted';
+  var keys=Object.keys(state.schedule);
+  var thisMonth=keys.filter(function(k){return k.indexOf(dateStr(calYear,calMonth,1).slice(0,7))===0}).length;
+  $('#statSched').textContent=thisMonth;
+  $('#statSchedSub').textContent=monthName(calMonth)+' '+calYear;
+}
+
+function renderCalendar(){
+  $('#calTitle').textContent=monthName(calMonth)+' '+calYear;
+  var grid=$('#calGrid');
+  var dows=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var html='';
+  for(var i=0;i<7;i++)html+='<div class="calDow">'+dows[i]+'</div>';
+  var cells=calCells(calYear,calMonth);
+  var t=todayStr();
+  for(var j=0;j<cells.length;j++){
+    var d=cells[j];
+    if(d===null){html+='<div class="calDay blank" aria-hidden="true"></div>';continue;}
+    var ds=dateStr(calYear,calMonth,d);
+    var cls='calDay';
+    if(ds===t)cls+=' today';
+    if(state.schedule[ds])cls+=' has';
+    if(ds<t)cls+=' past';
+    var label=state.schedule[ds]?(' \u2014 '+esc(state.schedule[ds].title)):'';
+    html+='<button type="button" class="'+cls+'" data-date="'+ds+'" aria-label="'+fmtDateLong(ds)+label+'">'+d+'</button>';
+  }
+  grid.innerHTML=html;
+  $$('#calGrid .calDay[data-date]').forEach(function(b){
+    b.addEventListener('click',function(){openSheet(b.getAttribute('data-date'))});
+  });
+}
+
+function renderIdeas(){
+  var list=$('#ideaList');
+  var items=state.ideas.filter(function(it){return ideaFilter==='all'||it.status===+ideaFilter});
+  if(!items.length){list.innerHTML='<div class="empty">Nothing at this stage yet. Add an idea below, or move one forward with the arrow.</div>';return;}
+  var html='';
+  items.forEach(function(it){
+    html+='<div class="ideaRow" data-id="'+it.id+'">'
+      +'<div class="ideaMain"><b>'+esc(it.title)+'</b>'
+      +'<div class="ideaMeta">'+esc(it.format)+(it.series?' \u00B7 '+esc(it.series):'')+' \u00B7 added '+esc(it.created)+'</div></div>'
+      +'<span class="statusPill st'+it.status+'">'+STAGES[it.status]+'</span>'
+      +'<div class="ideaBtns">'
+      +'<button type="button" class="iconBtn" data-act="fwd" title="Move one step forward" aria-label="Move '+esc(it.title)+' forward"'+(it.status>=4?' disabled':'')+'>&#8594;</button>'
+      +'<button type="button" class="iconBtn" data-act="del" title="Delete idea" aria-label="Delete '+esc(it.title)+'">&#215;</button>'
