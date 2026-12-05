@@ -468,3 +468,49 @@ var HOOKS=[
   {h:'If you only have 60 seconds',e:'"If you only have 60 seconds, watch this before you upload."'},
   {h:"Don't buy X until you see this",e:'"Do not buy a ring light until you see this."'},
   {h:'How I went from X to Y',e:'"How I went from 0 to my first 1,000 subscribers."'},
+  {h:'The easiest way to…',e:'"The easiest way to plan a month of videos — no experience needed."'},
+  {h:'This is your sign to…',e:'"This is your sign to finally start that channel."'}
+];
+var GUIDES=[
+  {n:'01',t:'Hook in 3 seconds',d:'Open with the payoff, not the introduction. "Here is the mistake" beats "Hi guys, welcome back" every single time.'},
+  {n:'02',t:'Retention is the whole game',d:'YouTube shows videos people finish. Cut every sentence that does not earn the next one — especially the first 15 seconds.'},
+  {n:'03',t:'Thumbnails win the click',d:'One face, one feeling, three words. If you cannot read it on a phone from arm\u2019s length, it is too busy.'},
+  {n:'04',t:'Shorts vs long-form',d:'Shorts find new people; long videos keep them. Use Shorts as the front door and long videos as the living room.'},
+  {n:'05',t:'Best time to post in India',d:'Mornings around 9 AM and evenings 7–9 PM catch commutes and couch time. But a good video at a bad time still beats a bad video at a good time.'},
+  {n:'06',t:'Consistency beats perfection',d:'One video a day for a month teaches you more than one perfect video a month. Ship, learn what worked, repeat.'}
+];
+function uid(){return 'id'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}
+function seed(){
+  return {
+    samples:true,
+    ideas:[
+      {id:uid(),title:'Ep 13 — The Child\u2019s Warning continues',format:'Short',series:'Zombie series',status:1,created:'2026-12-02'},
+      {id:uid(),title:'Filter coffee vs espresso: Bengaluru test',format:'Short',series:'',status:0,created:'2026-12-03'},
+      {id:uid(),title:'My \u20B90 editing setup — phone only',format:'Long',series:'',status:0,created:'2026-12-03'},
+      {id:uid(),title:'3 hooks that saved my Shorts',format:'Short',series:'',status:2,created:'2026-11-30'},
+      {id:uid(),title:'Why I stopped uploading daily',format:'Long',series:'',status:3,created:'2026-11-28'}
+    ],
+    schedule:{
+      '2026-12-05':{title:'Ep 13 — The Child\u2019s Warning continues',format:'Short',note:'The child warns Arjun about the voice in the trees.'},
+      '2026-12-06':{title:'Filter coffee vs espresso: Bengaluru test',format:'Short',note:'Blind taste test, darshini vs home espresso.'},
+      '2026-12-12':{title:'3 hooks that saved my Shorts',format:'Short',note:''},
+      '2026-12-20':{title:'Ooty in 60 seconds',format:'Short',note:'Two days in the clouds, cut to one minute.'}
+    },
+    series:[
+      {id:uid(),name:'Zombie series — Arjun: Alone in the Forest',nextEp:13,posted:12,status:'active',hook:'The child warns Arjun about the voice in the trees.'},
+      {id:uid(),name:'Baby Comedy Shorts',nextEp:11,posted:10,status:'paused',hook:'Paused — needs a fresh theme before Ep 11.'},
+      {id:uid(),name:'Viral Robot Short',nextEp:1,posted:0,status:'paused',hook:'Fix the 3 framing shots, then upload.'}
+    ],
+    checks:[true,true,true,true,true,false,false,false],
+    analytics:[
+      {id:uid(),title:'Ep 12 — The Child\u2019s Warning',views:4820,subs:38,date:'2026-11-28'},
+      {id:uid(),title:'Baby Ep 10 — First Laugh',views:12400,subs:96,date:'2026-11-21'},
+      {id:uid(),title:'Filter coffee morning',views:2150,subs:11,date:'2026-11-15'}
+    ]
+  };
+}
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.ideas&&s.schedule&&s.series)return s;}}catch(e){}
+  return seed();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
