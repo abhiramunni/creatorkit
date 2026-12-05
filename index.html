@@ -285,3 +285,67 @@ footer .fine{font-size:12.5px;color:#b39a78;max-width:640px}
 
   <div class="stats" id="statsRow">
     <div class="stat"><b id="statViews">0</b><span>Total views logged</span><i>across your posted videos</i></div>
+    <div class="stat"><b id="statSubs">+0</b><span>Subscribers gained</span><i>from those videos</i></div>
+    <div class="stat"><b id="statIdeas">0</b><span>Ideas in the bank</span><i id="statIdeasSub">0 waiting to be scripted</i></div>
+    <div class="stat"><b id="statSched">0</b><span>Videos scheduled</span><i id="statSchedSub">this month</i></div>
+  </div>
+</div>
+
+<!-- studio wall: calendar + idea bank -->
+<section id="calendar">
+  <div class="wrap">
+    <div class="secHead"><span class="eyebrow">The studio wall</span><h2>December, on one wall</h2></div>
+    <p class="helper"><b>How it works:</b> the calendar shows what you have planned; the idea bank shows what you could make. Tap a day to schedule, tap an idea to move it one step closer to posted.</p>
+    <div class="wall">
+      <div class="panel" id="calPanel">
+        <div style="display:flex;align-items:center;gap:10px">
+          <h3 id="calTitle">December 2026</h3>
+          <div class="calNav">
+            <button id="calPrev" type="button" aria-label="Previous month">&#8249;</button>
+            <button id="calNext" type="button" aria-label="Next month">&#8250;</button>
+          </div>
+        </div>
+        <div class="calGrid" id="calGrid" role="grid" aria-label="Content calendar"></div>
+        <div class="legend">
+          <span><i style="background:#2a1a0e"></i>Today</span>
+          <span><i style="background:#c05b2e"></i>Video planned</span>
+          <span><i style="background:#d9c9a8"></i>Empty day</span>
+        </div>
+      </div>
+
+      <div class="panel" id="ideas">
+        <h3>Idea bank</h3>
+        <p class="small muted" style="margin-top:3px">Every idea moves through five steps. Tap the arrow to move it one step forward.</p>
+        <div class="chips" id="ideaChips" role="group" aria-label="Filter ideas by stage">
+          <button class="chip on" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="0">Idea</button>
+          <button class="chip" type="button" data-filter="1">Scripted</button>
+          <button class="chip" type="button" data-filter="2">Shot</button>
+          <button class="chip" type="button" data-filter="3">Edited</button>
+          <button class="chip" type="button" data-filter="4">Posted</button>
+        </div>
+        <div id="ideaList"></div>
+        <div class="addRow">
+          <input id="ideaTitle" type="text" placeholder="New video idea…" maxlength="90" aria-label="New video idea">
+          <select id="ideaFormat" aria-label="Format"><option value="Short">Short</option><option value="Long">Long video</option></select>
+          <select id="ideaSeries" aria-label="Series"><option value="">No series</option></select>
+          <button class="btn bronze" id="ideaAdd" type="button">Add idea</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- series -->
+<section id="series">
+  <div class="wrap">
+    <div class="secHead"><span class="eyebrow">Keep the story going</span><h2>Your series</h2></div>
+    <p class="helper">Series are what bring viewers back. Each card shows the next episode number and the hook it hangs on — tap <b>+1 episode</b> when one goes live.</p>
+    <div class="seriesRow" id="seriesRow"></div>
+  </div>
+</section>
+
+<!-- hooks -->
+<section id="hooks">
+  <div class="wrap">
+    <div class="secHead"><span class="eyebrow">First three seconds</span><h2>The hook deck</h2></div>
