@@ -178,3 +178,50 @@ section{padding:34px 0 8px}
 @media(max-width:820px){.split2{grid-template-columns:1fr}}
 .checkRow{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .checkRow:last-child{border-bottom:none}
+.checkBox{width:24px;height:24px;border-radius:8px;border:2px solid var(--bronze);flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;margin-top:1px}
+.checkRow.done .checkBox{background:var(--bronze)}
+.checkRow b{font-size:15px;display:block}
+.checkRow span{font-size:13px;color:var(--muted)}
+.checkRow.done b{color:var(--muted);text-decoration:line-through}
+.anRow{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
+.anRow:last-child{border-bottom:none}
+.anRow .v{margin-left:auto;text-align:right}
+.anRow .v b{font-family:'Fraunces',serif;font-size:19px}
+.anRow .v span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.anForm{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.anForm input{flex:1;min-width:100px;border:1.5px solid var(--line2);border-radius:11px;padding:10px 12px;background:#fff}
+.bestCard{background:#2a1a0e;color:#faf3e7;border-radius:14px;padding:14px 16px;margin-top:14px}
+.bestCard b{color:var(--gold)}
+
+/* ---------- guides ---------- */
+.guideGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.guideGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.guideGrid{grid-template-columns:1fr}}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.guide h3{font-size:18px;margin:8px 0 5px}
+.guide p{font-size:14px;color:var(--ink2)}
+.guide .gnum{font-family:'Fraunces',serif;font-weight:900;color:var(--bronze);font-size:14px;letter-spacing:.08em}
+
+/* ---------- footer ---------- */
+footer{margin:44px 0 0;background:#1d1208;color:#e8d9bd;border-radius:28px 28px 0 0;padding:34px 0 40px}
+footer h2{color:#faf3e7;font-size:26px}
+footer .footBtns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+footer .btn.ghost{border-color:rgba(250,243,231,.35);color:#faf3e7}
+footer .fine{font-size:12.5px;color:#b39a78;max-width:640px}
+
+/* ---------- sheet / modal ---------- */
+.sheet{position:fixed;inset:0;z-index:180;background:rgba(29,18,8,.66);display:flex;align-items:flex-end;justify-content:center}
+.sheetCard{background:var(--paper2);border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:24px;animation:sheetUp .4s cubic-bezier(.2,.9,.3,1.1) both}
+.sheetCard label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:14px 0 5px}
+.sheetCard input,.sheetCard select,.sheetCard textarea{width:100%;border:1.5px solid var(--line2);border-radius:11px;padding:11px 12px;background:#fff}
+.sheetCard textarea{min-height:74px;resize:vertical}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:210;background:var(--ink);color:#faf3e7;padding:12px 20px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:var(--shadow2);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.heroImg img,.photoBand img{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- intro -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <div class="mark" aria-hidden="true">
