@@ -869,3 +869,69 @@ function bindEvents(){
     calMonth++;if(calMonth>11){calMonth=0;calYear++;}
     renderCalendar();renderStats();
   });
+  $$('#ideaChips .chip').forEach(function(ch){
+    ch.addEventListener('click',function(){
+      $$('#ideaChips .chip').forEach(function(c){c.classList.remove('on')});
+      ch.classList.add('on');
+      ideaFilter=ch.getAttribute('data-filter');
+      renderIdeas();
+    });
+  });
+  $('#ideaAdd').addEventListener('click',function(){
+    var title=$('#ideaTitle').value.trim();
+    if(!title){toast('Type the idea first — even a rough one counts');return;}
+    state.ideas.unshift({id:uid(),title:title,format:$('#ideaFormat').value,series:$('#ideaSeries').value,status:0,created:todayStr()});
+    $('#ideaTitle').value='';
+    save();renderIdeas();renderStats();
+    toast('Idea added to the bank');
+  });
+  $('#ideaTitle').addEventListener('keydown',function(e){if(e.key==='Enter'){$('#ideaAdd').click();}});
+  $('#sheetSave').addEventListener('click',function(){
+    if(!sheetDateStr)return;
+    var title=$('#sheetTitle').value.trim();
+    if(!title){toast('Give the video a title first');return;}
+    var ds=sheetDateStr;
+    state.schedule[ds]={title:title,format:$('#sheetFormat').value,note:$('#sheetNote').value.trim()};
+    save();closeSheet();renderCalendar();renderToday();renderStats();
+    toast('Scheduled for '+fmtDateLong(ds));
+  });
+  $('#sheetClear').addEventListener('click',function(){
+    if(!sheetDateStr)return;
+    delete state.schedule[sheetDateStr];
+    save();closeSheet();renderCalendar();renderToday();renderStats();
+    toast('Day cleared');
+  });
+  $('#sheetClose').addEventListener('click',closeSheet);
+  $('#daySheet').addEventListener('click',function(e){if(e.target.id==='daySheet')closeSheet();});
+  $('#checkReset').addEventListener('click',function(){
+    state.checks=CHECKS.map(function(){return false});
+    save();renderChecks();renderToday();toast('Checklist reset for the next video');
+  });
+  $('#anAdd').addEventListener('click',function(){
+    var title=$('#anTitle').value.trim();
+    var v=parseInt($('#anV').value,10),s=parseInt($('#anS').value,10);
+    if(!title){toast('Add the video title first');return;}
+    if(isNaN(v)||v<0){toast('Views must be 0 or more');return;}
+    if(isNaN(s)||s<0){toast('New subscribers must be 0 or more');return;}
+    state.analytics.unshift({id:uid(),title:title,views:v,subs:s,date:todayStr()});
+    $('#anTitle').value='';$('#anV').value='';$('#anS').value='';
+    save();renderAnalytics();renderStats();toast('Video logged');
+  });
+  $('#copyBtn').addEventListener('click',function(){copyText(buildSummary(),'Creator summary copied')});
+  $('#removeSamples').addEventListener('click',function(){
+    if(!state.samples){toast('Samples are already gone — this is all yours now');return;}
+    state.samples=false;
+    state.ideas=[];state.analytics=[];
+    state.schedule={};state.checks=CHECKS.map(function(){return false});
+    state.series.forEach(function(s){s.posted=0;s.nextEp=1;});
+    save();renderAll();toast('Samples removed — a clean studio wall');
+  });
+  var eraseArm=false,eraseTimer=null;
+  $('#eraseAll').addEventListener('click',function(){
+    if(!eraseArm){
+      eraseArm=true;$('#eraseAll').textContent='Tap again to erase everything';
+      eraseTimer=setTimeout(function(){eraseArm=false;$('#eraseAll').textContent='Erase everything';},4000);
+      return;
+    }
+    clearTimeout(eraseTimer);eraseArm=false;$('#eraseAll').textContent='Erase everything';
+    try{localStorage.removeItem(KEY);}catch(e){}
