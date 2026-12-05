@@ -723,3 +723,78 @@ function renderChecks(){
   var list=$('#checkList');
   list.innerHTML=CHECKS.map(function(c,i){
     var done=!!state.checks[i];
+    return '<div class="checkRow'+(done?' done':'')+'" data-i="'+i+'" tabindex="0" role="checkbox" aria-checked="'+done+'">'
+      +'<span class="checkBox">'+(done?'\u2713':'')+'</span>'
+      +'<div><b>'+esc(c.t)+'</b><span>'+esc(c.d)+'</span></div></div>';
+  }).join('');
+  var done=state.checks.filter(Boolean).length;
+  $('#checkPill').textContent=done+' of '+CHECKS.length+' done';
+  $$('#checkList .checkRow').forEach(function(row){
+    function tog(){
+      var i=+row.getAttribute('data-i');
+      state.checks[i]=!state.checks[i];save();renderChecks();renderToday();
+    }
+    row.addEventListener('click',tog);
+    row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+  });
+}
+
+function renderAnalytics(){
+  var tot=anTotals(state.analytics);
+  $('#anViews').textContent=fmtNum(tot.views);
+  $('#anSubs').textContent='+'+fmtNum(tot.subs);
+  $('#anCount').textContent=tot.count;
+  var list=$('#anList');
+  if(!state.analytics.length){list.innerHTML='<div class="empty">No videos logged yet. Add your first posted video below.</div>';}
+  else{
+    var sorted=state.analytics.slice().sort(function(a,b){return b.views-a.views});
+    list.innerHTML=sorted.map(function(a){
+      return '<div class="anRow"><div><b>'+esc(a.title)+'</b><div class="small muted">'+esc(a.date)+'</div></div>'
+        +'<div class="v"><b>'+fmtNum(a.views)+' views</b><span>+'+fmtNum(a.subs)+' subs</span></div>'
+        +'<button type="button" class="iconBtn" data-del="'+a.id+'" aria-label="Delete '+esc(a.title)+'">&#215;</button></div>';
+    }).join('');
+    $$('#anList [data-del]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        state.analytics=state.analytics.filter(function(x){return x.id!==btn.getAttribute('data-del')});
+        save();renderAnalytics();renderStats();toast('Entry removed');
+      });
+    });
+  }
+  var best=bestVideo(state.analytics);
+  $('#bestCard').innerHTML=best
+    ?'Best so far: <b>'+esc(best.title)+'</b> — '+fmtNum(best.views)+' views, +'+fmtNum(best.subs)+' subscribers. Whatever that video did, do more of it.'
+    :'Log a few videos and your best performer will show up here.';
+}
+
+function renderGuides(){
+  $('#guideGrid').innerHTML=GUIDES.map(function(g){
+    return '<div class="guide"><span class="gnum">'+g.n+'</span><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p></div>';
+  }).join('');
+}
+
+function renderAll(){
+  renderToday();renderStats();renderCalendar();renderIdeas();renderSeries();renderHooks();renderChecks();renderAnalytics();renderGuides();
+}
+
+/* ================= day sheet ================= */
+function openSheet(ds){
+  sheetDateStr=ds;
+  $('#sheetDate').textContent=fmtDateLong(ds);
+  var cur=state.schedule[ds]||{title:'',format:'Short',note:''};
+  $('#sheetTitle').value=cur.title;
+  $('#sheetFormat').value=cur.format||'Short';
+  $('#sheetNote').value=cur.note||'';
+  $('#daySheet').classList.remove('hidden');
+  setTimeout(function(){try{$('#sheetTitle').focus();}catch(e){}},80);
+}
+function closeSheet(){$('#daySheet').classList.add('hidden');sheetDateStr=null}
+
+/* ================= summary ================= */
+function buildSummary(){
+  var tot=anTotals(state.analytics);
+  var counts=ideasByStatus(state.ideas);
+  var np=nextPost(state.schedule,todayStr());
+  var lines=[];
+  lines.push('My CreatorKit summary — '+todayStr());
+  lines.push('');
+  lines.push('Next video: '+(np?np.item.title+' ('+np.item.format+', '+fmtDateLong(np.date)+')':'nothing scheduled yet'));
