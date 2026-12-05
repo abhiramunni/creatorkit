@@ -349,3 +349,66 @@ footer .fine{font-size:12.5px;color:#b39a78;max-width:640px}
 <section id="hooks">
   <div class="wrap">
     <div class="secHead"><span class="eyebrow">First three seconds</span><h2>The hook deck</h2></div>
+    <p class="helper">Viewers decide in about three seconds. Pick a hook, say it in your own words, and tap the card to copy it into your script.</p>
+    <div class="hookRail" id="hookRail"></div>
+  </div>
+</section>
+
+<!-- photo band -->
+<div class="wrap">
+  <div class="photoBand">
+    <img src="creatorkit-flatlay.webp" alt="Flat lay of filming gear on a walnut desk — camera, microphone, notebook, headphones and lamp" onerror="this.style.display='none'">
+    <div class="cap"><h3>The boring checks are the ones that save a video.</h3><p>Thumbnail, title, captions, end screen — ten quiet minutes before you publish.</p></div>
+  </div>
+</div>
+
+<!-- upload checklist + analytics -->
+<section id="upload">
+  <div class="wrap">
+    <div class="secHead"><span class="eyebrow">Before you press publish</span><h2>Upload checklist &amp; what happened after</h2></div>
+    <div class="split2">
+      <div class="panel">
+        <div style="display:flex;align-items:center;gap:12px">
+          <h3>Upload checklist</h3>
+          <span class="pill" style="margin-left:auto" id="checkPill">0 of 8 done</span>
+        </div>
+        <p class="small muted" style="margin-top:3px">One checklist, reused for every video. Tap a row when it is done.</p>
+        <div id="checkList" style="margin-top:8px"></div>
+        <button class="btn ghost small" id="checkReset" type="button" style="margin-top:12px">Reset for the next video</button>
+      </div>
+      <div class="panel">
+        <h3>Analytics log</h3>
+        <p class="small muted" style="margin-top:3px">Log each posted video's views and new subscribers. Totals update themselves — no spreadsheet needed.</p>
+        <div style="display:flex;gap:22px;margin-top:12px;flex-wrap:wrap">
+          <div><div class="small muted">Total views</div><b style="font-family:'Fraunces',serif;font-size:26px" id="anViews">0</b></div>
+          <div><div class="small muted">Subscribers gained</div><b style="font-family:'Fraunces',serif;font-size:26px" id="anSubs">+0</b></div>
+          <div><div class="small muted">Videos logged</div><b style="font-family:'Fraunces',serif;font-size:26px" id="anCount">0</b></div>
+        </div>
+        <div id="anList" style="margin-top:6px"></div>
+        <div class="bestCard" id="bestCard"></div>
+        <div class="anForm">
+          <input id="anTitle" type="text" placeholder="Video title" maxlength="70" aria-label="Video title">
+          <input id="anV" type="number" min="0" placeholder="Views" aria-label="Views">
+          <input id="anS" type="number" min="0" placeholder="New subs" aria-label="New subscribers">
+          <button class="btn bronze" id="anAdd" type="button">Log it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- guides -->
+<section id="guides">
+  <div class="wrap">
+    <div class="secHead"><span class="eyebrow">Plain words, no jargon</span><h2>Six things that actually move the needle</h2></div>
+    <div class="guideGrid" id="guideGrid"></div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer>
+  <div class="wrap">
+    <span class="eyebrow" style="color:#e8b64c">Your data stays yours</span>
+    <h2>Everything here lives on your device.</h2>
+    <p style="margin-top:8px;max-width:640px">No account, no uploads, no tracking. Your calendar, ideas, series and analytics are saved in this browser only — copy a summary to take them with you.</p>
+    <div class="footBtns">
