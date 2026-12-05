@@ -654,3 +654,72 @@ function renderIdeas(){
       +'<div class="ideaBtns">'
       +'<button type="button" class="iconBtn" data-act="fwd" title="Move one step forward" aria-label="Move '+esc(it.title)+' forward"'+(it.status>=4?' disabled':'')+'>&#8594;</button>'
       +'<button type="button" class="iconBtn" data-act="del" title="Delete idea" aria-label="Delete '+esc(it.title)+'">&#215;</button>'
+      +'</div></div>';
+  });
+  list.innerHTML=html;
+  $$('#ideaList .ideaRow').forEach(function(row){
+    var id=row.getAttribute('data-id');
+    row.querySelector('[data-act="fwd"]').addEventListener('click',function(){
+      var it=state.ideas.find(function(x){return x.id===id});
+      if(!it||it.status>=4)return;
+      it.status=advanceStatus(it.status);save();renderIdeas();renderStats();
+      toast(it.status===4?'\u201C'+it.title+'\u201D is posted. Log it in Analytics when you can.':'Moved to '+STAGES[it.status]);
+    });
+    row.querySelector('[data-act="del"]').addEventListener('click',function(){
+      state.ideas=state.ideas.filter(function(x){return x.id!==id});
+      save();renderIdeas();renderStats();toast('Idea deleted');
+    });
+  });
+  var sel=$('#ideaSeries');
+  var names=state.series.map(function(s){return s.name.split(' \u2014 ')[0]});
+  var cur=sel.value;
+  sel.innerHTML='<option value="">No series</option>'+names.map(function(n){return '<option'+(cur===n?' selected':'')+'>'+esc(n)+'</option>'}).join('');
+}
+
+function renderSeries(){
+  var row=$('#seriesRow');
+  row.innerHTML=state.series.map(function(s){
+    var paused=s.status==='paused';
+    return '<div class="seriesCard" data-id="'+s.id+'">'
+      +'<div style="display:flex;gap:8px;align-items:center"><span class="pill'+(paused?' red':' green')+'">'+(paused?'Paused':'Active')+'</span>'
+      +'<span class="small muted" style="margin-left:auto">'+s.posted+' episode'+(s.posted===1?'':'s')+' posted</span></div>'
+      +'<h3>'+esc(s.name)+'</h3>'
+      +'<div class="ep">Next episode: <b>Ep '+s.nextEp+'</b></div>'
+      +'<div class="hook">'+esc(s.hook)+'</div>'
+      +'<div class="rowBtns">'
+      +'<button type="button" class="btn bronze small" data-act="ep">+1 episode posted</button>'
+      +'<button type="button" class="btn ghost small" data-act="toggle">'+(paused?'Resume series':'Pause series')+'</button>'
+      +'</div></div>';
+  }).join('');
+  $$('#seriesRow .seriesCard').forEach(function(card){
+    var id=card.getAttribute('data-id');
+    card.querySelector('[data-act="ep"]').addEventListener('click',function(){
+      var s=state.series.find(function(x){return x.id===id});if(!s)return;
+      s.posted++;s.nextEp++;save();renderSeries();toast('Episode logged — next up is Ep '+s.nextEp);
+    });
+    card.querySelector('[data-act="toggle"]').addEventListener('click',function(){
+      var s=state.series.find(function(x){return x.id===id});if(!s)return;
+      s.status=s.status==='paused'?'active':'paused';save();renderSeries();
+      toast(s.status==='paused'?s.name.split(' \u2014 ')[0]+' paused':s.name.split(' \u2014 ')[0]+' is active again');
+    });
+  });
+}
+
+function renderHooks(){
+  $('#hookRail').innerHTML=HOOKS.map(function(h,i){
+    return '<div class="hookCard" tabindex="0" role="button" aria-label="Copy hook: '+esc(h.h)+'">'
+      +'<span class="num">HOOK '+(i+1<10?'0':'')+(i+1)+'</span>'
+      +'<h3>'+esc(h.h)+'</h3><p>'+esc(h.e)+'</p>'
+      +'<div class="tap">Tap to copy</div></div>';
+  }).join('');
+  $$('#hookRail .hookCard').forEach(function(card,i){
+    function go(){copyText(HOOKS[i].h+' '+HOOKS[i].e,'Hook copied — paste it into your script')}
+    card.addEventListener('click',go);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+}
+
+function renderChecks(){
+  var list=$('#checkList');
+  list.innerHTML=CHECKS.map(function(c,i){
+    var done=!!state.checks[i];
